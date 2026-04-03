@@ -33,5 +33,8 @@ export default defineConfig({
       }
     })
   ],
-  base: process.env['VITE_BASE_PATH'] ?? '/'
+  base: (() => {
+    const p = process.env['VITE_BASE_PATH'] ?? '/';
+    return p.endsWith('/') ? p : p + '/';
+  })()
 });
